@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.5] - 2026-12-17
+
+### Added
+
+- Added **Conviva DPI JS SDK v2.3.2** and **Cohort Replay v1.0.5** to the version dropdowns. New tags use these defaults. Existing tags retain their saved version selections.
+
+### Tests
+
+- Updated the default script URL checks for both SDKs. The load-order tests continue to verify that an explicitly selected Replay version loads before the DPI SDK.
+
 ## [1.2.4] - 2026-09-08
 
 ### Added
