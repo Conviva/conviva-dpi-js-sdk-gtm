@@ -4,6 +4,8 @@
 homepage: "https://www.conviva.ai"
 documentation: "https://github.com/Conviva/conviva-dpi-js-sdk-gtm"
 versions:
+  - sha: "6d5ee99f0e659d9b85a907fce07e6b10b7ddc102"
+    changeNotes: "Added support for DPI v2.3.2 and Cohort Replay v1.0.5 as the new defaults for new tags. DEFAULT_VERSION fallback constant bumped from v2.3.1 to v2.3.2."
   - sha: "521fa5ade5bb7104c9aeecfb1803fed9772e8a57"
     changeNotes: "Added support for DPI v2.3.1 as the new default Script version for new tags. DEFAULT_VERSION fallback constant bumped from v2.3.0 to v2.3.1."
   - sha: "98eab6118f71cd8956e73804fa4da3ab6d86e2a8"
