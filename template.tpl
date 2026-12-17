@@ -251,6 +251,10 @@ ___TEMPLATE_PARAMETERS___
       {
         "selectItems": [
           {
+            "displayValue": "v2.3.2",
+            "value": "v2.3.2"
+          },
+          {
             "displayValue": "v2.3.1",
             "value": "v2.3.1"
           },
@@ -292,7 +296,7 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "displayName": "Script version",
-        "defaultValue": "v2.3.1",
+        "defaultValue": "v2.3.2",
         "simpleValueType": true,
         "name": "scriptVersion",
         "type": "SELECT",
@@ -310,7 +314,7 @@ ___TEMPLATE_PARAMETERS___
         "simpleValueType": true,
         "name": "scriptVersionCustom",
         "type": "TEXT",
-        "valueHint": "Overrides dropdown when set (e.g. v2.3.1, v2.3.0, v2.2.2)",
+        "valueHint": "Overrides dropdown when set (e.g. v2.3.2, v2.3.1, v2.3.0)",
         "enablingConditions": [
           {
             "paramName": "scriptSource",
@@ -388,6 +392,10 @@ ___TEMPLATE_PARAMETERS___
       {
         "selectItems": [
           {
+            "displayValue": "v1.0.5",
+            "value": "v1.0.5"
+          },
+          {
             "displayValue": "v1.0.4",
             "value": "v1.0.4"
           },
@@ -405,7 +413,7 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "displayName": "Replay script version",
-        "defaultValue": "v1.0.4",
+        "defaultValue": "v1.0.5",
         "simpleValueType": true,
         "name": "replayScriptVersion",
         "type": "SELECT",
@@ -423,7 +431,7 @@ ___TEMPLATE_PARAMETERS___
         "simpleValueType": true,
         "name": "replayScriptVersionCustom",
         "type": "TEXT",
-        "valueHint": "Overrides dropdown when set (e.g. v1.0.4, v1.0.3, v1.0.2)",
+        "valueHint": "Overrides dropdown when set (e.g. v1.0.5, v1.0.4, v1.0.3)",
         "enablingConditions": [
           {
             "paramName": "replayScriptSource",
@@ -1165,12 +1173,12 @@ const Object = require('Object');
 // Constants – Conviva script creates window.apptracker; Conviva-hosted URL built from version (sensor.conviva.com)
 const CONVIVA_SCRIPT_BASE = 'https://sensor.conviva.com/dpi/releases/';
 const CONVIVA_SCRIPT_FILE = '/convivaAppTracker.js';
-const DEFAULT_VERSION = 'v2.3.1';
+const DEFAULT_VERSION = 'v2.3.2';
 const LOG_PREFIX = '[Conviva DPI JS SDK / GTM] ';
 // Cohort Replay – must load and init before main SDK (same Conviva CDN pattern)
 const REPLAY_SCRIPT_BASE = 'https://sensor.conviva.com/replay/releases/';
 const REPLAY_SCRIPT_FILE = '/conviva-replay.umd.min.js';
-const REPLAY_DEFAULT_VERSION = 'v1.0.4';
+const REPLAY_DEFAULT_VERSION = 'v1.0.5';
 const REPLAY_NAMESPACE = 'ConvivaReplay';
 
 // Ensures apptracker queue stub and GlobalConvivaNamespace exist (sandbox: use createQueue/createArgumentsQueue only).
@@ -1907,7 +1915,7 @@ scenarios:
     assertThat(loadOrder[0]).isEqualTo('conviva_replay');
     assertThat(loadOrder[1]).isEqualTo('conviva_appanalytics');
     assertThat(injectedUrls[0]).isEqualTo('https://sensor.conviva.com/replay/releases/v1.0.1/conviva-replay.umd.min.js');
-    assertThat(injectedUrls[1]).isEqualTo('https://sensor.conviva.com/dpi/releases/v2.3.1/convivaAppTracker.js');
+    assertThat(injectedUrls[1]).isEqualTo('https://sensor.conviva.com/dpi/releases/v2.3.2/convivaAppTracker.js');
     assertApi('gtmOnSuccess').wasCalled();
 - name: Init with Cohort Replay disabled does not load replay script
   code: |-
@@ -2291,7 +2299,7 @@ scenarios:
 
     runCode(mockData);
     assertThat(injectedUrls[0]).isEqualTo('https://sensor.conviva.com/replay/releases/v1.0.1/conviva-replay.umd.min.js');
-    assertThat(injectedUrls[1]).isEqualTo('https://sensor.conviva.com/dpi/releases/v2.3.1/convivaAppTracker.js');
+    assertThat(injectedUrls[1]).isEqualTo('https://sensor.conviva.com/dpi/releases/v2.3.2/convivaAppTracker.js');
     assertApi('gtmOnSuccess').wasCalled();
 - name: Init with enableClIdInCookies nests flag under configs
   code: |-
@@ -2429,7 +2437,7 @@ scenarios:
     });
 
     runCode(mockData);
-    assertThat(injectedUrl).isEqualTo('https://sensor.conviva.com/dpi/releases/v2.3.1/convivaAppTracker.js');
+    assertThat(injectedUrl).isEqualTo('https://sensor.conviva.com/dpi/releases/v2.3.2/convivaAppTracker.js');
     assertApi('gtmOnSuccess').wasCalled();
 - name: Init with no replay version override uses REPLAY_DEFAULT_VERSION URL
   code: |-
@@ -2460,8 +2468,8 @@ scenarios:
     });
 
     runCode(mockData);
-    assertThat(injectedUrls[0]).isEqualTo('https://sensor.conviva.com/replay/releases/v1.0.4/conviva-replay.umd.min.js');
-    assertThat(injectedUrls[1]).isEqualTo('https://sensor.conviva.com/dpi/releases/v2.3.1/convivaAppTracker.js');
+    assertThat(injectedUrls[0]).isEqualTo('https://sensor.conviva.com/replay/releases/v1.0.5/conviva-replay.umd.min.js');
+    assertThat(injectedUrls[1]).isEqualTo('https://sensor.conviva.com/dpi/releases/v2.3.2/convivaAppTracker.js');
     assertApi('gtmOnSuccess').wasCalled();
 setup: const mockData = {};
 
